@@ -1,6 +1,6 @@
 ##### Table of Contents  
-[Home](#Home)  
-[Test](#Test)  
+[Headers](#headers)  
+[Emphasis](#emphasis)  
 ...snip...    
 <a name="headers"/>
 ## Headers
