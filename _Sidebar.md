@@ -11,7 +11,7 @@
   - [[Service discovery]]
   - [[Authentication]]
   - [[Authorisation]]
-  - [[Claims transformation]]
+  - 2. [[Claims transformation]]
   - [[Quality of Service]]
   - [[RequestId]]
   - [[Caching]]
