@@ -1,5 +1,3 @@
-## Claims Tranformation
-
 Ocelot allows the user to access claims and transform them into headers, query string 
 parameters and other claims. This is only available once a user has been authenticated.
 

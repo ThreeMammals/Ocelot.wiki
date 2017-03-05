@@ -1,5 +1,3 @@
-## Not supported
-
 Ocelot does not support...
 	
 + Chunked Encoding - Ocelot will always get the body size and return Content-Length 

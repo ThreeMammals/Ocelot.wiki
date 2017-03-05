@@ -1,5 +1,3 @@
-## Caching 
-
 Ocelot supports some very rudimentary caching at the moment provider by 
 the [CacheManager](http://cachemanager.net/) project. This is an amazing project
 that is solving a lot of caching problems. I would reccomend using this package to 

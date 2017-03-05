@@ -1,5 +1,3 @@
-## Logging
-
 Ocelot uses the standard logging interfaces ILoggerFactory / ILogger<T> at the moment. 
 This is encapsulated in  IOcelotLogger / IOcelotLoggerFactory with an implementation 
 for the standard asp.net core logging stuff at the moment. 

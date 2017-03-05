@@ -1,5 +1,3 @@
-## Startup
-
 An example startup using a json file for configuration can be seen below. 
 Currently this is the only way to get configuration into Ocelot.
 

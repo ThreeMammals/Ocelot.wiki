@@ -1,5 +1,3 @@
-## Authentication
-
 Ocelot currently supports the use of bearer tokens with Identity Server (more providers to
 come if required). In order to identity a ReRoute as authenticated it needs the following
 configuration added.

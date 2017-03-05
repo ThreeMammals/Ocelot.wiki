@@ -1,5 +1,3 @@
-## Administration
-
 Ocelot supports changing configuration during runtime via an authenticated HTTP API. The API is authenticated 
 using bearer tokens that you request from iteself. This is provided by the amazing [IdentityServer](https://github.com/IdentityServer/IdentityServer4)
 project that I have been using for a few years now. Check them out.

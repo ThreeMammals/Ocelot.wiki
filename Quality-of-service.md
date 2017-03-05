@@ -1,5 +1,3 @@
-## Quality of Service
-
 Ocelot supports one QoS capability at the current time. You can set on a per ReRoute basis if you 
 want to use a circuit breaker when making requests to a downstream service. This uses the an awesome
 .NET library called Polly check them out [here](https://github.com/App-vNext/Polly).

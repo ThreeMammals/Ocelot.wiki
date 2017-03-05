@@ -1,5 +1,3 @@
-## Service Discovery
-
 Ocelot allows you to specify a service discovery provider and will use this to find the host and port 
 for the downstream service Ocelot is forwarding a request to. At the moment this is only supported in the
 GlobalConfiguration section which means the same service discovery provider will be used for all ReRoutes

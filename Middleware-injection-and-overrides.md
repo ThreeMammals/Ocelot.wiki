@@ -1,5 +1,3 @@
-## Ocelot Middleware injection and overrides
-
 Warning use with caution. If you are seeing any exceptions or strange behavior in your middleware 
 pipeline and you are using any of the following. Remove them and try again!
 
