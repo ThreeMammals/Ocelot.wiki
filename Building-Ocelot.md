@@ -1,3 +1,5 @@
+## Building Ocelot
+
 You should be able to just build Ocelot using the ./build.ps1 or ./build.sh scripts if you are on 
 windows or mac. Alternatively you can build the project in VS2015 with the latest .NET Core SDK.
 
