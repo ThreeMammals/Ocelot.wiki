@@ -25,19 +25,36 @@ that maps the HttpResponseMessage onto the HttpResponse object and that is retur
 That is basically it with a bunch of other features.
 
 [[Contributing]]
+
 [[Building Ocelot]]
+
 [[How to install]]
+
+###Features
 -- [[Configuration]]
+
 -- [[Startup]]
+
 -- [[Routing]]
+
 -- [[Administration]]
+
 -- [[Service discovery]]
+
 -- [[Authentication]]
+
 -- [[Authorisation]]
+
 -- [[Claims transformation]]
+
 -- [[Quality of Service]]
+
 -- [[RequestId]]
+
 -- [[Caching]]
+
 -- [[Middleware injection and overrides]]
+
 -- [[Logging]]
+
 [[Not supported]]
