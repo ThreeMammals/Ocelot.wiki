@@ -31,30 +31,30 @@ That is basically it with a bunch of other features.
 [[How to install]]
 
 ###Features
--- [[Configuration]]
+- [[Configuration]]
 
--- [[Startup]]
+- [[Startup]]
 
--- [[Routing]]
+- [[Routing]]
 
--- [[Administration]]
+- [[Administration]]
 
--- [[Service discovery]]
+- [[Service discovery]]
 
--- [[Authentication]]
+- [[Authentication]]
 
--- [[Authorisation]]
+- [[Authorisation]]
 
--- [[Claims transformation]]
+- [[Claims transformation]]
 
--- [[Quality of Service]]
+- [[Quality of Service]]
 
--- [[RequestId]]
+- [[RequestId]]
 
--- [[Caching]]
+- [[Caching]]
 
--- [[Middleware injection and overrides]]
+- [[Middleware injection and overrides]]
 
--- [[Logging]]
+- [[Logging]]
 
 [[Not supported]]
