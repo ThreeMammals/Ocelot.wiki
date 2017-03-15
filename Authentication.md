@@ -6,12 +6,12 @@ configuration added.
 "AuthenticationOptions": {
     "Provider": "IdentityServer",
     "ProviderRootUrl": "http://localhost:52888",
-    "ScopeName": "api",
-    "AdditionalScopes": [
+    "ApiName": "api",
+    "AllowedScopes": [
         "openid",
         "offline_access"
     ],
-    "ScopeSecret": "secret"
+    "ApiSecret": "secret"
 }
 ```
 
