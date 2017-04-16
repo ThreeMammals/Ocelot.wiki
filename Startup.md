@@ -20,17 +20,16 @@ public class Startup
 
     public void ConfigureServices(IServiceCollection services)
     {
-        Action<ConfigurationBuilderCachePart> settings = (x) =>
-        {
-            x.WithMicrosoftLogging(log =>
+            Action<ConfigurationBuilderCachePart> settings = (x) =>
             {
-                log.AddConsole(LogLevel.Debug);
-            })
-            .WithDictionaryHandle();
-        };
+                x.WithMicrosoftLogging(log =>
+                {
+                    log.AddConsole(LogLevel.Debug);
+                })
+                .WithDictionaryHandle();
+            };
 
-            services.AddOcelotOutputCaching(settings);
-            services.AddOcelot(Configuration);
+            services.AddOcelot(Configuration, settings);
         }
 
         public async void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
