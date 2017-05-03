@@ -36,3 +36,7 @@ will need to be changed if you are running Ocelot on a different url to http://l
 
 The scripts show you how to request a bearer token from ocelot and then use it to GET the existing configuration and POST 
 a configuration.
+
+### Administration API
+
+Coming soon....

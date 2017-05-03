@@ -30,7 +30,7 @@ That is basically it with a bunch of other features.
 
 [[How to install]]
 
-###Features
+### Features
 - [[Configuration]]
 
 - [[Startup]]
