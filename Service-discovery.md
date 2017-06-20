@@ -26,7 +26,7 @@ and LeastConnection algorithm you can use. If no load balancer is specified Ocel
     "DownstreamPathTemplate": "/api/posts/{postId}",
     "DownstreamScheme": "https",
     "UpstreamPathTemplate": "/posts/{postId}",
-    "UpstreamHttpMethod": "Put",
+    "UpstreamHttpMethod": [ "Put" ],
     "ServiceName": "product",
     "LoadBalancer": "LeastConnection"
 }
