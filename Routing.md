@@ -24,15 +24,15 @@ the following.
     "DownstreamPort": 80,
     "DownstreamHost" "localhost"
     "UpstreamPathTemplate": "/posts/{postId}",
-    "UpstreamHttpMethod": "Put"
+    "UpstreamHttpMethod": [ "Put", "Delete" ]
 }
 ```
 
-The DownstreamPathTemplate,Scheme, Port and Host make the URL that this request will be forwarded to.
+The DownstreamPathTemplate, Scheme, Port and Host make the URL that this request will be forwarded to.
 The UpstreamPathTemplate is the URL that Ocelot will use to identity which 
 DownstreamPathTemplate to use for a given request. Finally the UpstreamHttpMethod is used so
 Ocelot can distinguish between requests to the same URL and is obviously needed to work :)
-In Ocelot you can add placeholders for variables to your Templates in the form of {something}.
+You can set a specific list of HTTP Methods or set an empty list to allow any of them. In Ocelot you can add placeholders for variables to your Templates in the form of {something}.
 The placeholder needs to be in both the DownstreamPathTemplate and UpstreamPathTemplate. If it is
 Ocelot will attempt to replace the placeholder with the correct variable value from the 
 Upstream URL when the request comes in.
