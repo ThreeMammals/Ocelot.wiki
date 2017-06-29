@@ -7,12 +7,13 @@ AddOcelotOutputCaching configuration method. You can use any settings supported 
 the CacheManager package and just pass them in.
 
 Anyway Ocelot currently supports caching on the URL of the downstream service 
-and setting a TTL in seconds to expire the cache. More to come!
+and setting a TTL in seconds to expire the cache. You can also clear the cache for a region
+by calling Ocelot's administration API.
 
-In orde to use caching on a route in your ReRoute configuration add this setting.
+In order to use caching on a route in your ReRoute configuration add this setting.
 
 ```json
-"FileCacheOptions": { "TtlSeconds": 15 }
+"FileCacheOptions": { "TtlSeconds": 15, "Region": "somename" }
 ```
 
 In this example ttl seconds is set to 15 which means the cache will expire after 15 seconds.
