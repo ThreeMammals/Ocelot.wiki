@@ -20,24 +20,23 @@ public class Startup
 
     public void ConfigureServices(IServiceCollection services)
     {
-            Action<ConfigurationBuilderCachePart> settings = (x) =>
-            {
-                x.WithMicrosoftLogging(log =>
-                {
-                    log.AddConsole(LogLevel.Debug);
-                })
-                .WithDictionaryHandle();
-            };
-
-            services.AddOcelot(Configuration, settings);
-        }
-
-        public async void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
+        Action<ConfigurationBuilderCachePart> settings = (x) =>
         {
-            loggerFactory.AddConsole(Configuration.GetSection("Logging"));
+            x.WithMicrosoftLogging(log =>
+            {
+                log.AddConsole(LogLevel.Debug);
+            })
+            .WithDictionaryHandle();
+        };
 
-            await app.UseOcelot();
-        }
+        services.AddOcelot(Configuration, settings);
+    }
+
+    public async void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
+    {
+        loggerFactory.AddConsole(Configuration.GetSection("Logging"));
+
+        await app.UseOcelot();
     }
 }
 ```
