@@ -17,6 +17,13 @@ will be used.
 }
 ```
 
+Then we need to add the following to the ConfigureServices method in Starup.cs
+
+```csharp
+var consulConfig = new ConsulRegistryConfiguration("localhost", 8500, "consul");
+services.AddOcelotStoreConfigurationInConsul(consulConfig);
+ ```
+
 In order to tell Ocelot a ReRoute is to use the service discovery provider for its host and port you must add the 
 ServiceName and load balancer you wish to use when making requests downstream. At the moment Ocelot has a RoundRobin
 and LeastConnection algorithm you can use. If no load balancer is specified Ocelot will not load balance requests.
