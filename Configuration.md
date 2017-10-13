@@ -21,24 +21,25 @@ The default value is true.
 
 Here is an example configuration:
 
-> {
->   "DownstreamPathTemplate": "/posts",
->   "DownstreamScheme": "https",
->   "DownstreamHost": "jsonplaceholder.typicode.com",
->   "DownstreamPort": 443,
->   "UpstreamPathTemplate": "/posts",
->   "UpstreamHttpMethod": [ "Get" ],
->   "QoSOptions": {
-> 	"ExceptionsAllowedBeforeBreaking": 3,
-> 	"DurationOfBreak": 10,
-> 	"TimeoutValue": 5000
->   },
->   "HttpHandlerOptions": {
-> 	"AllowAutoRedirect" : false,
-> 	"UseCookieContainer": false
->   }
-> }
-
+```json
+ {
+   "DownstreamPathTemplate": "/posts",
+   "DownstreamScheme": "https",
+   "DownstreamHost": "jsonplaceholder.typicode.com",
+   "DownstreamPort": 443,
+   "UpstreamPathTemplate": "/posts",
+   "UpstreamHttpMethod": [ "Get" ],
+   "QoSOptions": {
+	"ExceptionsAllowedBeforeBreaking": 3,
+ 	"DurationOfBreak": 10,
+ 	"TimeoutValue": 5000
+   },
+   "HttpHandlerOptions": {
+ 	"AllowAutoRedirect" : false,
+ 	"UseCookieContainer": false
+   }
+ }
+```
 
 More information on how to use these options is below..
 
