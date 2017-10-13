@@ -11,6 +11,35 @@ if you don't want to manage lots of ReRoute specific settings.
     "GlobalConfiguration": {}
 }
 ```
+#### Follow Redirects / Use CookieContainer 
+
+Use HttpHandlerOptions in ReRoute configuration to set up HttpHandler behavior:
+- _AllowAutoRedirect_ is a value that indicates whether the request should follow redirection responses.
+Set it true if the request should automatically follow redirection responses from the Downstream resource; otherwise false. The default value is true.
+- _UseCookieContainer_ is a value that indicates whether the handler uses the CookieContainer property to store server cookies and uses these cookies when sending requests.
+The default value is true.
+
+Here is an example configuration:
+
+> {
+>   "DownstreamPathTemplate": "/posts",
+>   "DownstreamScheme": "https",
+>   "DownstreamHost": "jsonplaceholder.typicode.com",
+>   "DownstreamPort": 443,
+>   "UpstreamPathTemplate": "/posts",
+>   "UpstreamHttpMethod": [ "Get" ],
+>   "QoSOptions": {
+> 	"ExceptionsAllowedBeforeBreaking": 3,
+> 	"DurationOfBreak": 10,
+> 	"TimeoutValue": 5000
+>   },
+>   "HttpHandlerOptions": {
+> 	"AllowAutoRedirect" : false,
+> 	"UseCookieContainer": false
+>   }
+> }
+
+
 More information on how to use these options is below..
 
 #### Store configuration in consul
