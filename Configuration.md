@@ -19,26 +19,52 @@ Set it true if the request should automatically follow redirection responses fro
 - _UseCookieContainer_ is a value that indicates whether the handler uses the CookieContainer property to store server cookies and uses these cookies when sending requests.
 The default value is true.
 
-Here is an example configuration:
+Here is an example ReRoute configuration, You don't need to set all of these things but this is everything that is available at the moment:
 
 ```json
- {
-   "DownstreamPathTemplate": "/posts",
-   "DownstreamScheme": "https",
-   "DownstreamHost": "jsonplaceholder.typicode.com",
-   "DownstreamPort": 443,
-   "UpstreamPathTemplate": "/posts",
-   "UpstreamHttpMethod": [ "Get" ],
-   "QoSOptions": {
-	"ExceptionsAllowedBeforeBreaking": 3,
- 	"DurationOfBreak": 10,
- 	"TimeoutValue": 5000
-   },
-   "HttpHandlerOptions": {
- 	"AllowAutoRedirect" : false,
- 	"UseCookieContainer": false
-   }
- }
+  {
+            "DownstreamPathTemplate": "/",
+            "UpstreamPathTemplate": "/",
+            "UpstreamHttpMethod": [
+                "Get"
+            ],
+            "AddHeadersToRequest": {},
+            "AddClaimsToRequest": {},
+            "RouteClaimsRequirement": {},
+            "AddQueriesToRequest": {},
+            "RequestIdKey": "",
+            "FileCacheOptions": {
+                "TtlSeconds": 0,
+                "Region": ""
+            },
+            "ReRouteIsCaseSensitive": false,
+            "ServiceName": "",
+            "DownstreamScheme": "http",
+            "DownstreamHost": "localhost",
+            "DownstreamPort": 51779,
+            "QoSOptions": {
+                "ExceptionsAllowedBeforeBreaking": 0,
+                "DurationOfBreak": 0,
+                "TimeoutValue": 0
+            },
+            "LoadBalancer": "",
+            "RateLimitOptions": {
+                "ClientWhitelist": [],
+                "EnableRateLimiting": false,
+                "Period": "",
+                "PeriodTimespan": 0,
+                "Limit": 0
+            },
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "",
+                "AllowedScopes": []
+            },
+            "HttpHandlerOptions": {
+                "AllowAutoRedirect": true,
+                "UseCookieContainer": true
+            },
+            "UseServiceDiscovery": false
+        }
 ```
 
 More information on how to use these options is below..
@@ -48,11 +74,19 @@ More information on how to use these options is below..
 If you add the following when you register your services Ocelot will attempt to store and retrieve its configuration in consul KV store.
 
 ```csharp
+services.AddStoreOcelotConfigurationInConsul(Configuration);
+```
 
-var consulConfig = new ConsulRegistryConfiguration("localhost", 9500, "Ocelot");
+You also need to add the following to your configuration.json. This is how Ocelot
+finds your Consul agent and interacts to load and store the configuration from Consul.
 
-s.AddOcelotStoreConfigurationInConsul(consulConfig);
-
+```json
+    "GlobalConfiguration": {
+        "ServiceDiscoveryProvider": {
+            "Host": "localhost",
+            "Port": 9500
+        }
+    }
 ```
 
 I decided to create this feature after working on the raft consensus algorithm and finding out its super hard. Why not take advantage of the fact Consul already gives you this! 
