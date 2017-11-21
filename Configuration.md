@@ -74,7 +74,9 @@ More information on how to use these options is below..
 If you add the following when you register your services Ocelot will attempt to store and retrieve its configuration in consul KV store.
 
 ```csharp
-services.AddStoreOcelotConfigurationInConsul(Configuration);
+ services
+    .AddOcelot(Configuration)
+    .AddStoreOcelotConfigurationInConsul();
 ```
 
 You also need to add the following to your configuration.json. This is how Ocelot
