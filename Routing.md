@@ -37,6 +37,21 @@ The placeholder needs to be in both the DownstreamPathTemplate and UpstreamPathT
 Ocelot will attempt to replace the placeholder with the correct variable value from the 
 Upstream URL when the request comes in.
 
+You can also do a catch all type of ReRoute e.g. 
+
+```json
+{
+    "DownstreamPathTemplate": "/api/{everything}",
+    "DownstreamScheme": "https",
+    "DownstreamPort": 80,
+    "DownstreamHost" "localhost"
+    "UpstreamPathTemplate": "/{everything}",
+    "UpstreamHttpMethod": [ "Get", "Post" ]
+}
+```
+
+This will forward any path + query string combinations to the downstream service after the path /api.
+
 At the moment without any configuration Ocelot will default to all ReRoutes being case insensitive.
 In order to change this you can specify on a per ReRoute basis the following setting.
 
